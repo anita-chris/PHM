@@ -251,6 +251,9 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
 
 <script>
 (()=>{
+  // Fehlende Bilder: Platz auf dem Handy nicht leer lassen
+  document.querySelectorAll(".mobile-pic img").forEach(im=>{const hide=()=>im.parentElement.style.display="none";
+    if(im.complete&&im.naturalWidth===0)hide();else im.addEventListener("error",hide)});
   document.getElementById("days").textContent=Math.max(0,Math.ceil((new Date("2027-06-05")-Date.now())/864e5));
   const mb=document.getElementById("mb"),menu=document.getElementById("menu"),mimg=menu.querySelector(".pic img");
   const toggle=o=>{menu.classList.toggle("open",o);mb.textContent=o?"Schließen":"Menü";mb.setAttribute("aria-expanded",o)};
