@@ -93,7 +93,7 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
   .story{grid-template-columns:1fr}.frame{display:none}
   .mobile-pic{display:block;margin:0 -6vw 34px;height:62vh;overflow:hidden;border-radius:0 0 50% 50%/0 0 16% 16%}
   .mobile-pic img{width:100%;height:115%;object-fit:cover;will-change:transform}
-  .ch{min-height:auto;padding:0 6vw 12vh}
+  .ch{min-height:auto;padding:56px 6vw 64px}.ch:has(.mobile-pic:not([style*="none"])){padding-top:0}
   .menu{grid-template-columns:1fr}.menu .pic{display:none}
   .duo{grid-template-columns:1fr;gap:20px}
   .list .name{font-size:23px}
@@ -121,6 +121,7 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
 .mk-h img{width:30px;height:30px;object-fit:contain;filter:brightness(0) invert(1)}
 .leaflet-popup-content{font:400 14px Inter;color:var(--ink)}.leaflet-popup-content b{font:500 18px "Cormorant Garamond",serif}
 @media(max-width:860px){#map{height:320px;border-radius:18px}.region{padding-left:14px}}
+.gap{height:2.2em}
 </style>
 </head>
 <body>
@@ -165,7 +166,7 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
   <div class="text">
     <section class="ch" id="tag" data-cap="Der Tag">
       <div class="mobile-pic"><img src="Krohnleuchter.jpg" alt=""></div>
-      <p class="k fade">Samstag · 05. Juni 2027</p>
+      
       <h2 class="fade">Der <em>Tag</em></h2>
       <p class="lead fade">Wir feiern in der Haldmühle in Bissersheim – mitten in der Pfalz, zwischen Weinbergen.</p>
       <ul class="list fade"><li><span class="time">14:00</span><img class="ico" src="icon-ankunft.png" alt=""><span class="name">Ankunft</span></li><li><span class="time">14:30</span><img class="ico" src="icon-trauung.png" alt=""><span class="name">Ja-Wort</span></li><li><span class="time">15:30</span><img class="ico" src="icon-sektempfang.png" alt=""><span class="name">Toast</span></li><li><span class="time">19:00</span><img class="ico" src="icon-dinner.png" alt=""><span class="name">Dinner</span></li><li><span class="time">21:30</span><img class="ico" src="icon-party.png" alt=""><span class="name">Party</span></li></ul>
@@ -173,7 +174,7 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
 
     <section class="ch" id="location" data-cap="Haldmühle Bissersheim">
       <div class="mobile-pic"><img src="Haldmühle vorne.jpg" alt="Die Haldmühle"></div>
-      <p class="k fade">Die Location</p>
+      
       <h2 class="fade">Haldmühle <em>Bissersheim</em></h2>
       <p class="lead fade">Trauung und Feier finden auf dem Gelände der Haldmühle zu Bissersheim statt.</p>
       <a class="link fade" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Haldm%C3%BChle+Bissersheim">Route planen ↗</a>
@@ -181,7 +182,7 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
 
     <section class="ch" id="hotels" data-cap="Übernachten in der Pfalz">
       <div class="mobile-pic"><img src="bilder/dorf.jpg" alt=""></div>
-      <p class="k fade">Übernachten</p>
+      <div class="gap" aria-hidden="true"></div>
       <h2 class="fade">Hotels &amp; <em>Taxi</em></h2>
       <p class="lead fade">Die Unterkünfte sind nach Lage gruppiert. Bitte bucht frühzeitig, da an Sommerwochenenden häufig zwei Nächte Mindestaufenthalt gelten.</p>
       <div class="mapwrap fade"><div id="map" role="region" aria-label="Karte mit Hotels"></div>
@@ -193,7 +194,7 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
 
     <section class="ch" id="gt" data-cap="Der Abend vorher">
       <div class="mobile-pic"><img src="bilder/anstossen.jpg" alt=""></div>
-      <p class="k fade">Freitag · 04. Juni 2027</p>
+      <div class="gap" aria-hidden="true"></div>
       <h2 class="fade">Get-<em>together</em></h2>
       <p class="lead fade">Am Abend vorher wollen wir mit euch anstoßen – ganz entspannt in der Schilfstraße 6 in Ludwigshafen-Maudach.</p>
       <a class="link fade" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Schilfstra%C3%9Fe+6+Ludwigshafen+Maudach">Route planen ↗</a>
@@ -201,7 +202,7 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
 
     <section class="ch" id="team" data-cap="Eure Ansprechpartner">
       <div class="mobile-pic"><img src="IMG_3130.jpeg" alt=""></div>
-      <p class="k fade">Ansprechpartner</p>
+      
       <h2 class="fade">Trau<em>zeugen</em></h2>
       <p class="lead fade">Bei Fragen, Überraschungen oder Beiträgen zur Feier könnt ihr euch gerne direkt an unsere Trauzeugen wenden.</p>
       <!-- Namen + Kontakt aus der bisherigen Seite übernehmen -->
@@ -210,7 +211,7 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
 
     <section class="ch" id="info" data-cap="Gut zu wissen">
       <div class="mobile-pic"><img src="IMG_3790.jpeg" alt=""></div>
-      <p class="k fade">Gut zu wissen</p>
+      
       <h2 class="fade">Noch <em>wichtig</em></h2>
       <div class="duo fade">
         <div><h3>Dresscode</h3><p>Festlich-sommerlich.</p></div>
@@ -223,7 +224,7 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
 <section class="rsvp" id="rsvp">
   <img src="IMG_3926.jpeg" alt="" id="rsvpimg">
   <div class="in">
-    <p class="k">RSVP</p>
+    
     <h2>Seid ihr <em>dabei?</em></h2>
     <!-- >>> eure Formspree-ID eintragen <<< -->
     <form id="form" action="https://formspree.io/f/DEINE_FORM_ID" method="POST" novalidate>
