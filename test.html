@@ -5,8 +5,9 @@
 <title>Anita & Christoph · 05.06.2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--apricot:#FCDABA;--rose:#D5A0C2;--magenta:#A8326E;/* exakten Magenta-Hex eintragen */--cream:#FDE8D7;--bg1:#FCDABA;--bg2:#FDE8D7;--ink:#2B1E26;--muted:#6E5A66;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--apricot:#FCDABA;--rose:#D5A0C2;--magenta:#A8326E;/* exakten Magenta-Hex eintragen */--cream:#FDE8D7;--bg1:#FCDABA;--bg2:#FDE8D7;--hotA:#F0A465;--hotB:#D5A0C2;--ink:#2B1E26;--muted:#6E5A66;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
 h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
@@ -98,6 +99,28 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
   .list .name{font-size:23px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.mapwrap{margin-top:30px}
+#map{height:420px;border-radius:24px;overflow:hidden;box-shadow:0 20px 40px -24px rgba(43,30,38,.45);background:#f3e6d8}
+#map .leaflet-tile-pane{filter:grayscale(.55) sepia(.3) saturate(.9) brightness(1.04)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:13px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:8px}
+.dot{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);font-style:normal}
+.dot.a,.pin.a,.mk.a{background:var(--hotA)}.dot.b,.pin.b,.mk.b{background:var(--hotB)}
+.dot.heart{width:22px;height:22px;background:var(--magenta)}.dot.heart img{width:15px;height:15px;object-fit:contain;filter:brightness(0) invert(1)}
+.region{margin-top:34px;padding:6px 0 6px 22px;border-left:4px solid var(--hotA)}
+.region.rb{border-left-color:var(--hotB)}
+.region .gh{margin-top:0}
+.pin{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;color:var(--ink);font:600 12px Inter;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .2s}
+.pin:hover,.list li.act .pin{transform:scale(1.2)}
+.list li.act .name{color:var(--magenta)}
+.mk{width:28px;height:28px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font:600 11px Inter;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+/* Haldmühle-Marker: Magenta-Kreis mit weißem Ring-Icon.
+   Alternative ohne Kreis: bei .mk-h background/box-shadow/border entfernen und bei .mk-h img den filter löschen */
+.mk-h{width:46px;height:46px;border-radius:50%;background:var(--magenta);display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.3);border:2px solid #fff}
+.mk-h img{width:30px;height:30px;object-fit:contain;filter:brightness(0) invert(1)}
+.leaflet-popup-content{font:400 14px Inter;color:var(--ink)}.leaflet-popup-content b{font:500 18px "Cormorant Garamond",serif}
+@media(max-width:860px){#map{height:320px;border-radius:18px}.region{padding-left:14px}}
 </style>
 </head>
 <body>
@@ -161,7 +184,11 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
       <p class="k fade">Übernachten</p>
       <h2 class="fade">Hotels &amp; <em>Taxi</em></h2>
       <p class="lead fade">Die Unterkünfte sind nach Lage gruppiert. Bitte bucht frühzeitig, da an Sommerwochenenden häufig zwei Nächte Mindestaufenthalt gelten.</p>
-      <h3 class="gh fade">Umkreis Haldmühle</h3><ul class="list fade"><li><span class="name">Hotel Restaurant Winzergarten<small>Großkarlbach · 2 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Restaurant+Winzergarten+Gro%C3%9Fkarlbach">Route ↗</a></li><li><span class="name">Hotel Speeter<small>Weisenheim am Berg · 4 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Speeter+Weisenheim+am+Berg">Route ↗</a></li><li><span class="name">Vinotel Dirmstein<small>Dirmstein · 6 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Vinotel+Dirmstein+Dirmstein">Route ↗</a></li><li><span class="name">Hotel Hornung Weinheber<small>Freinsheim · 6 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Hornung+Weinheber+Freinsheim">Route ↗</a></li><li><span class="name">Vinotel Weinstraße<small>Herxheim am Berg · 7 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Vinotel+Weinstra%C3%9Fe+Herxheim+am+Berg">Route ↗</a></li><li><span class="name">Hotel Villa Brenner<small>Herxheim am Berg · 7 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Villa+Brenner+Herxheim+am+Berg">Route ↗</a></li><li><span class="name">Hotel Exquisite<small>Bobenheim am Berg · 8 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Exquisite+Bobenheim+am+Berg">Route ↗</a></li><li><span class="name">Hotel Jakobslust<small>Grünstadt · 8 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Jakobslust+Gr%C3%BCnstadt">Route ↗</a></li><li><span class="name">Pfalzhotel Asselheim<small>Grünstadt-Asselheim · 11 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pfalzhotel+Asselheim+Gr%C3%BCnstadt-Asselheim">Route ↗</a></li></ul><h3 class="gh fade">Bad Dürkheim</h3><ul class="list fade"><li><span class="name">Hotel Annaberg<small>Bad Dürkheim · 12 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Annaberg+Bad+D%C3%BCrkheim">Route ↗</a></li><li><span class="name">Mercure Hotel an den Salinen<small>Bad Dürkheim · 12 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mercure+Hotel+an+den+Salinen+Bad+D%C3%BCrkheim">Route ↗</a></li><li><span class="name">Hotel an der Therme<small>Bad Dürkheim · 12 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+an+der+Therme+Bad+D%C3%BCrkheim">Route ↗</a></li><li><span class="name">Kurpark-Hotel<small>Bad Dürkheim · 13 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kurpark-Hotel+Bad+D%C3%BCrkheim">Route ↗</a></li><li><span class="name">ACHAT Hotel<small>Bad Dürkheim · 13 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ACHAT+Hotel+Bad+D%C3%BCrkheim">Route ↗</a></li><li><span class="name">Wellness- und Gartenhotel Heusser<small>Bad Dürkheim · 15 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Wellness-+und+Gartenhotel+Heusser+Bad+D%C3%BCrkheim">Route ↗</a></li></ul><h3 class="gh fade" style="margin-top:56px">Taxi</h3><p class="lead fade">Bitte reserviert eure Rückfahrt frühzeitig direkt beim jeweiligen Anbieter.</p><ul class="list fade"><li><span class="name">Taxi Khan<small>Freinsheim</small></span><a href="tel:+4963533024">06353 3024</a></li><li><span class="name">Taxi Haq<small>Grünstadt</small></span><a href="tel:+4963599617722">06359 9617722</a></li><li><span class="name">PfalzCar PfalzTaxi<small>Grünstadt</small></span><a href="tel:+4963599494333">06359 9494333</a></li></ul>
+      <div class="mapwrap fade"><div id="map" role="region" aria-label="Karte mit Hotels"></div>
+<div class="legend"><span><i class="dot heart"><img src="icon-trauung.png" alt=""></i>Haldmühle</span><span><i class="dot a"></i>Umkreis Haldmühle</span><span><i class="dot b"></i>Bad Dürkheim</span></div></div>
+<div class="region ra fade"><h3 class="gh">Umkreis Haldmühle</h3><ul class="list"><li data-n="1"><button type="button" class="pin a" aria-label="Auf Karte zeigen">1</button><span class="name">Hotel Restaurant Winzergarten<small>Großkarlbach · 2 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Restaurant+Winzergarten+Gro%C3%9Fkarlbach">Route ↗</a></li><li data-n="2"><button type="button" class="pin a" aria-label="Auf Karte zeigen">2</button><span class="name">Hotel Speeter<small>Weisenheim am Berg · 4 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Speeter+Weisenheim+am+Berg">Route ↗</a></li><li data-n="3"><button type="button" class="pin a" aria-label="Auf Karte zeigen">3</button><span class="name">Vinotel Dirmstein<small>Dirmstein · 6 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Vinotel+Dirmstein+Dirmstein">Route ↗</a></li><li data-n="4"><button type="button" class="pin a" aria-label="Auf Karte zeigen">4</button><span class="name">Hotel Hornung Weinheber<small>Freinsheim · 6 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Hornung+Weinheber+Freinsheim">Route ↗</a></li><li data-n="5"><button type="button" class="pin a" aria-label="Auf Karte zeigen">5</button><span class="name">Vinotel Weinstraße<small>Herxheim am Berg · 7 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Vinotel+Weinstra%C3%9Fe+Herxheim+am+Berg">Route ↗</a></li><li data-n="6"><button type="button" class="pin a" aria-label="Auf Karte zeigen">6</button><span class="name">Hotel Villa Brenner<small>Herxheim am Berg · 7 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Villa+Brenner+Herxheim+am+Berg">Route ↗</a></li><li data-n="7"><button type="button" class="pin a" aria-label="Auf Karte zeigen">7</button><span class="name">Hotel Exquisite<small>Bobenheim am Berg · 8 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Exquisite+Bobenheim+am+Berg">Route ↗</a></li><li data-n="8"><button type="button" class="pin a" aria-label="Auf Karte zeigen">8</button><span class="name">Hotel Jakobslust<small>Grünstadt · 8 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Jakobslust+Gr%C3%BCnstadt">Route ↗</a></li><li data-n="9"><button type="button" class="pin a" aria-label="Auf Karte zeigen">9</button><span class="name">Pfalzhotel Asselheim<small>Grünstadt-Asselheim · 11 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pfalzhotel+Asselheim+Gr%C3%BCnstadt-Asselheim">Route ↗</a></li></ul></div>
+<div class="region rb fade"><h3 class="gh">Bad Dürkheim</h3><ul class="list"><li data-n="10"><button type="button" class="pin b" aria-label="Auf Karte zeigen">10</button><span class="name">Hotel Annaberg<small>Bad Dürkheim · 12 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Annaberg+Bad+D%C3%BCrkheim">Route ↗</a></li><li data-n="11"><button type="button" class="pin b" aria-label="Auf Karte zeigen">11</button><span class="name">Mercure Hotel an den Salinen<small>Bad Dürkheim · 12 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mercure+Hotel+an+den+Salinen+Bad+D%C3%BCrkheim">Route ↗</a></li><li data-n="12"><button type="button" class="pin b" aria-label="Auf Karte zeigen">12</button><span class="name">Hotel an der Therme<small>Bad Dürkheim · 12 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+an+der+Therme+Bad+D%C3%BCrkheim">Route ↗</a></li><li data-n="13"><button type="button" class="pin b" aria-label="Auf Karte zeigen">13</button><span class="name">Kurpark-Hotel<small>Bad Dürkheim · 13 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kurpark-Hotel+Bad+D%C3%BCrkheim">Route ↗</a></li><li data-n="14"><button type="button" class="pin b" aria-label="Auf Karte zeigen">14</button><span class="name">ACHAT Hotel<small>Bad Dürkheim · 13 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ACHAT+Hotel+Bad+D%C3%BCrkheim">Route ↗</a></li><li data-n="15"><button type="button" class="pin b" aria-label="Auf Karte zeigen">15</button><span class="name">Wellness- und Gartenhotel Heusser<small>Bad Dürkheim · 15 km</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Wellness-+und+Gartenhotel+Heusser+Bad+D%C3%BCrkheim">Route ↗</a></li></ul></div>
+<h3 class="gh fade" style="margin-top:56px">Taxi</h3><p class="lead fade">Bitte reserviert eure Rückfahrt frühzeitig direkt beim jeweiligen Anbieter.</p><ul class="list fade"><li><span class="name">Taxi Khan<small>Freinsheim</small></span><a href="tel:+4963533024">06353 3024</a></li><li><span class="name">Taxi Haq<small>Grünstadt</small></span><a href="tel:+4963599617722">06359 9617722</a></li><li><span class="name">PfalzCar PfalzTaxi<small>Grünstadt</small></span><a href="tel:+4963599494333">06359 9494333</a></li></ul>
     </section>
 
     <section class="ch" id="gt" data-cap="Der Abend vorher">
@@ -258,6 +285,36 @@ footer{background:var(--bg1);text-align:center;padding:60px 20px;font:italic 400
       f.innerHTML='<p class="thx serif">'+(v==="Ja"?"Juhu – wir freuen uns auf euch!":"Schade – danke für eure Rückmeldung.")+'</p>'}
     catch(_){m.textContent="Hat nicht geklappt – bitte nochmal versuchen.";b.disabled=false;b.textContent="Antwort senden"}
   });
+})();
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(()=>{
+  if(!window.L)return;
+  // Koordinaten: Näherung auf Ortsebene – bei Bedarf exakte Werte eintragen
+  const HALD=[49.5530,8.2010];
+  const H=[[1, "Hotel Restaurant Winzergarten", "Großkarlbach", 49.5385, 8.223, "a"], [2, "Hotel Speeter", "Weisenheim am Berg", 49.5125, 8.156, "a"], [3, "Vinotel Dirmstein", "Dirmstein", 49.5635, 8.2465, "a"], [4, "Hotel Hornung Weinheber", "Freinsheim", 49.5065, 8.211, "a"], [5, "Vinotel Weinstraße", "Herxheim am Berg", 49.511, 8.18, "a"], [6, "Hotel Villa Brenner", "Herxheim am Berg", 49.509, 8.183, "a"], [7, "Hotel Exquisite", "Bobenheim am Berg", 49.4935, 8.1545, "a"], [8, "Hotel Jakobslust", "Grünstadt", 49.5625, 8.168, "a"], [9, "Pfalzhotel Asselheim", "Grünstadt-Asselheim", 49.5805, 8.1595, "a"], [10, "Hotel Annaberg", "Bad Dürkheim", 49.469, 8.153, "b"], [11, "Mercure Hotel an den Salinen", "Bad Dürkheim", 49.4645, 8.1785, "b"], [12, "Hotel an der Therme", "Bad Dürkheim", 49.4625, 8.1725, "b"], [13, "Kurpark-Hotel", "Bad Dürkheim", 49.4605, 8.17, "b"], [14, "ACHAT Hotel", "Bad Dürkheim", 49.457, 8.1885, "b"], [15, "Wellness- und Gartenhotel Heusser", "Bad Dürkheim", 49.447, 8.165, "b"]];
+  const map=L.map("map",{scrollWheelZoom:false,zoomControl:true});
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);
+  L.marker(HALD,{icon:L.divIcon({className:"",html:'<div class="mk-h"><img src="icon-trauung.png" alt=""></div>',iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:1000})
+    .addTo(map).bindPopup("<b>Haldmühle Bissersheim</b><br>Trauung & Feier");
+  const mk={};
+  H.forEach(([n,name,ort,la,lo,r])=>{
+    mk[n]=L.marker([la,lo],{icon:L.divIcon({className:"",html:`<div class="mk ${r}">${n}</div>`,iconSize:[28,28],iconAnchor:[14,14]})})
+      .addTo(map).bindPopup(`<b>${name}</b><br>${ort}`);
+    mk[n].on("click",()=>act(n));
+  });
+  map.fitBounds(L.latLngBounds([HALD,...H.map(h=>[h[3],h[4]])]).pad(.12));
+  const lis=[...document.querySelectorAll("#hotels .list li[data-n]")];
+  function act(n){lis.forEach(li=>li.classList.toggle("act",li.dataset.n==n))}
+  document.querySelectorAll("#hotels .pin").forEach(p=>p.addEventListener("click",()=>{
+    const n=p.closest("li").dataset.n;act(n);
+    document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"});
+    map.flyTo(mk[n].getLatLng(),14,{duration:.8});setTimeout(()=>mk[n].openPopup(),850);
+  }));
+  // Karte neu berechnen, sobald sichtbar (wegen Einblend-Animation)
+  new IntersectionObserver(e=>{if(e[0].isIntersecting)map.invalidateSize()}).observe(document.getElementById("map"));
 })();
 </script>
 </body>
